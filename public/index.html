@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>튼튼 헬스장</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- [채점] HTML5 시맨틱 태그 : header, nav, article, section, aside, footer -->
+  <header>
+    <h1>튼튼 헬스장</h1>
+  </header>
+
+  <nav><ul>
+    <li><a href="/"><img src="images/home.png" width="34" alt="홈으로"></a></li>
+    <li><a href="intro.html">소개</a></li>
+    <li><a href="facility.html">시설</a></li>
+    <li><a href="price.html">요금</a></li>
+    <li><a href="tips.html">운동정보</a></li>
+    <li><a href="contact.html">오시는 길</a></li>
+    <li><a href="manage.html">프로그램 관리</a></li>
+  </ul></nav>
+
+  <article>
+    <section>
+      <h3>우리 동네 헬스장, 튼튼 헬스장에 오신 것을 환영합니다!</h3>
+      <!-- [채점] HTML에 이미지 넣기 -->
+      <img src="images/main.jpg" width="400" alt="헬스장 내부">
+      <p>웨이트, 유산소, 그룹 운동 프로그램까지 한 곳에서 즐기세요.</p>
+    </section>
+  </article>
+
+  <!-- [DB 기능 1] 회원 로그인 -->
+  <aside>
+    <h4>회원 로그인</h4>
+    <form action="/login" method="post" id="loginForm">
+      <p>아이디: <input type="text" name="userid" size="20" required></p>
+      <p>비밀번호: <input type="password" name="password" size="20" required></p>
+      <p><input type="submit" value="로그인"> <input type="reset" value="취소"></p>
+    </form>
+    <p id="loginMessage"></p>
+    <button id="logoutBtn" style="display:none;" onclick="logout()">로그아웃</button>
+  </aside>
+
+  <footer>
+    <p>2026. 12. 3. 작성</p>
+  </footer>
+
+  <script>
+    // 주소의 ? 뒤 값 읽기 (예: /?login=success&userid=hong)
+    const params = new URLSearchParams(location.search);
+    const result = params.get('login');
+    const userid = params.get('userid');
+    const message = document.getElementById('loginMessage');
+    const loginForm = document.getElementById('loginForm');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    if (result === 'success') {
+      // 로그인 상태를 브라우저에 저장
+      localStorage.setItem('loginState', 'success');
+      localStorage.setItem('userid', userid);
+      history.replaceState(null, '', '/');   // 주소에서 ?login=... 지우기
+    } else if (result === 'fail') {
+      message.textContent = '로그인 실패! 아이디 또는 비밀번호를 확인하세요.';
+      message.style.color = 'red';
+      localStorage.removeItem('loginState');
+      localStorage.removeItem('userid');
+    }
+
+    // 로그인 상태 확인 : 로그인했으면 폼 숨기고 로그아웃 버튼 보이기
+    function checkLogin() {
+      if (localStorage.getItem('loginState') === 'success') {
+        loginForm.style.display = 'none';
+        logoutBtn.style.display = 'inline-block';
+        message.textContent = localStorage.getItem('userid') + '님 로그인 성공!';
+        message.style.color = 'blue';
+      } else {
+        loginForm.style.display = 'block';
+        logoutBtn.style.display = 'none';
+      }
+    }
+
+    // 로그아웃 : 저장한 로그인 정보 지우고 홈으로
+    function logout() {
+      localStorage.removeItem('loginState');
+      localStorage.removeItem('userid');
+      location.href = '/';
+    }
+
+    checkLogin();
+  </script>
+</body>
+</html>

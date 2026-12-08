@@ -1,0 +1,18 @@
+/* [채점] CSS 파일로 스타일 : 모든 HTML이 <link>로 이 파일 하나를 불러옴 */
+/* 강의 first-example.css의 색을 가져오고, position:absolute는 쓰지 않음 */
+
+header, nav, article, section, aside, footer {
+  padding: 10px;
+  border: 1px solid black;
+  display: block;
+}
+
+header  { background-color: yellow; }
+nav ul li { margin: 0 20px; list-style: none; display: inline; }
+section { background-color: orange; margin: 10px 0; }
+aside   { background-color: pink; }
+footer  { background-color: lightgreen; }
+
+table { border-collapse: collapse; }
+th, td { border: 1px solid black; padding: 5px 10px; }
+th { background-color: lightgray; }

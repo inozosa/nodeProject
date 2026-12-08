@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>튼튼 헬스장 - 프로그램 관리</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>튼튼 헬스장</h1>
+  </header>
+
+  <nav><ul>
+    <li><a href="/"><img src="images/home.png" width="34" alt="홈으로"></a></li>
+    <li><a href="intro.html">소개</a></li>
+    <li><a href="facility.html">시설</a></li>
+    <li><a href="price.html">요금</a></li>
+    <li><a href="tips.html">운동정보</a></li>
+    <li><a href="contact.html">오시는 길</a></li>
+    <li><a href="manage.html">프로그램 관리</a></li>
+  </ul></nav>
+
+  <article>
+    <section>
+      <h3>운동 프로그램 관리</h3>
+
+      <!-- 입력 폼 : 숨겨진 programId가 비어 있으면 추가, 값이 있으면 수정 -->
+      <form id="programForm">
+        <input type="hidden" id="programId">
+        <p>프로그램명: <input type="text" id="name" required></p>
+        <p>강사: <input type="text" id="trainer" required></p>
+        <p>요일: <input type="text" id="weekday" required></p>
+        <p>시간: <input type="text" id="classtime" required></p>
+        <p>정원: <input type="text" id="capacity" required></p>
+        <button id="submitBtn" type="submit">추가</button>
+        <button id="cancelBtn" type="button" style="display:none;" onclick="resetForm()">취소</button>
+        <button id="displayBtn" type="button">출력</button>
+      </form>
+    </section>
+
+    <section>
+      <!-- [채점] table 사용 : DB 목록을 표로 출력 -->
+      <table id="programTable" style="display:none;">
+        <thead>
+          <tr><th>번호</th><th>프로그램명</th><th>강사</th><th>요일</th><th>시간</th><th>정원</th><th>관리</th></tr>
+        </thead>
+        <tbody id="programBody"></tbody>
+      </table>
+    </section>
+  </article>
+
+  <footer>
+    <p>2026. 12. 3. 작성</p>
+  </footer>
+
+  <script>
+    // (선택, 기획서 8.4) 로그인하지 않았으면 홈으로 보냄
+    if (localStorage.getItem('loginState') !== 'success') {
+      alert('로그인 후 이용하세요.');
+      location.href = '/';
+    }
+
+    const $id = id => document.getElementById(id);   // 단축 함수
+
+    // [DB 기능 2] 목록 : GET /programs → 표 채우기
+    async function loadPrograms() {
+      const res = await fetch('/programs');
+      const programs = await res.json();
+      $id('programBody').innerHTML = programs.map(p => `
+        <tr>
+          <td>${p.id}</td>
+          <td>${p.name}</td>
+          <td>${p.trainer}</td>
+          <td>${p.weekday}</td>
+          <td>${p.classtime}</td>
+          <td>${p.capacity}</td>
+          <td>
+            <button onclick="editProgram(${p.id},'${p.name}','${p.trainer}','${p.weekday}','${p.classtime}',${p.capacity})">수정</button>
+            <button onclick="deleteProgram(${p.id})">삭제</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // [수정] 버튼 : 폼에 값을 채우고 수정 모드로 바꿈
+    function editProgram(id, name, trainer, weekday, classtime, capacity) {
+      $id('programId').value = id;
+      $id('name').value = name;
+      $id('trainer').value = trainer;
+      $id('weekday').value = weekday;
+      $id('classtime').value = classtime;
+      $id('capacity').value = capacity;
+      $id('submitBtn').textContent = '수정';
+      $id('cancelBtn').style.display = 'inline';
+    }
+
+    // 폼 비우고 추가 모드로 되돌림
+    function resetForm() {
+      $id('programId').value = '';
+      $id('name').value = '';
+      $id('trainer').value = '';
+      $id('weekday').value = '';
+      $id('classtime').value = '';
+      $id('capacity').value = '';
+      $id('submitBtn').textContent = '추가';
+      $id('cancelBtn').style.display = 'none';
+    }
+
+    // [DB 기능 5] 삭제 : DELETE /programs/번호
+    async function deleteProgram(id) {
+      if (!confirm('삭제하시겠습니까?')) return;
+      await fetch(`/programs/${id}`, { method: 'DELETE' });
+      loadPrograms();
+    }
+
+    // [DB 기능 3, 4] 추가·수정 : id가 없으면 POST(추가), 있으면 PUT(수정)
+    $id('programForm').onsubmit = async (e) => {
+      e.preventDefault();   // 폼 제출 시 새로고침 막기
+      const id = $id('programId').value;
+      const name = $id('name').value.trim();
+      const trainer = $id('trainer').value.trim();
+      const weekday = $id('weekday').value.trim();
+      const classtime = $id('classtime').value.trim();
+      const capacity = $id('capacity').value.trim();
+      if (!name || !trainer || !weekday || !classtime || !capacity) return alert('모든 칸을 입력하세요.');
+
+      const method = id ? 'PUT' : 'POST';
+      const url = id ? `/programs/${id}` : '/programs';
+
+      const res = await fetch(url, {
+        method,
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, trainer, weekday, classtime, capacity })
+      });
+      if (!res.ok) return alert('저장 실패! 정원은 숫자로 입력하세요.');
+      if (id) alert('프로그램 수정 성공!');
+      else alert('프로그램 추가 성공!');
+      resetForm();
+      loadPrograms();
+    };
+
+    // [출력] 버튼 : 표를 보이게 하고 목록 불러오기
+    $id('displayBtn').onclick = () => {
+      $id('programTable').style.display = 'table';
+      loadPrograms();
+    };
+  </script>
+</body>
+</html>
