@@ -1,4 +1,3 @@
-// [채점] express 모듈로 서버 작동
 const express = require('express');
 const mysql = require('mysql2/promise');
 const app = express();
@@ -7,7 +6,7 @@ app.use(express.static('public'));                 // public 폴더의 HTML·CSS
 app.use(express.urlencoded({ extended: false }));  // 로그인 <form> 데이터 → req.body
 app.use(express.json());                           // fetch가 보낸 JSON 데이터 → req.body
 
-// MariaDB 설정 (password는 본인 MariaDB 비밀번호로 바꾸기)
+// MariaDB 설정
 const dbConfig = {
   host: 'localhost',
   user: 'root',

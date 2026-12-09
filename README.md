@@ -47,7 +47,7 @@ node server.js
 
 | 조건 | 어떻게 | 위치 |
 |---|---|---|
-| express 모듈로 서버 작동 | `express()`로 서버 생성, `app.listen(3000)` | server.js 1~4줄, 102줄 |
+| express 모듈로 서버 작동 | `express()`로 서버 생성, `app.listen(3000)` | server.js 1~3줄, 101줄 |
 | HTML5 시맨틱 태그 3개 이상 | header, nav, article, section, aside, footer | 모든 HTML (index.html이 6개 전부 사용) |
 | `<a>` 태그로 파일 열기 3개 이상 | 사진을 누르면 이미지 파일이 새 탭에서 열림 (총 4개) | facility.html 29·31·33줄, intro.html 32줄 |
 | 외부 사이트 연결 2개 이상 | 국민체력100, 국가건강정보포털 (`target="_blank"`) | tips.html 34~35줄 |
@@ -61,11 +61,11 @@ node server.js
 ## DB 기능 5가지
 | 기능 | 화면(클라이언트) | 서버 | SQL |
 |---|---|---|---|
-| 1. 로그인 | index.html `<aside>` 로그인 폼 (34줄~), 아래 `<script>` | `app.post('/login')` 19줄 | `SELECT ... WHERE userid=? AND password=?` |
-| 2. 목록 | manage.html `loadPrograms()` 60줄 | `app.get('/programs')` 39줄 | `SELECT * FROM programs` |
-| 3. 추가 | manage.html `onsubmit` 111줄 (id 없음 → POST) | `app.post('/programs')` 51줄 | `INSERT INTO programs ...` |
-| 4. 수정 | `editProgram()` 80줄로 폼 채움 → `onsubmit` (id 있음 → PUT) | `app.put('/programs/:id')` 70줄 | `UPDATE programs SET ...` |
-| 5. 삭제 | `deleteProgram()` 104줄 | `app.delete('/programs/:id')` 90줄 | `DELETE FROM programs WHERE id=?` |
+| 1. 로그인 | index.html `<aside>` 로그인 폼 (34줄~), 아래 `<script>` | `app.post('/login')` 18줄 | `SELECT ... WHERE userid=? AND password=?` |
+| 2. 목록 | manage.html `loadPrograms()` 60줄 | `app.get('/programs')` 38줄 | `SELECT * FROM programs` |
+| 3. 추가 | manage.html `onsubmit` 111줄 (id 없음 → POST) | `app.post('/programs')` 50줄 | `INSERT INTO programs ...` |
+| 4. 수정 | `editProgram()` 80줄로 폼 채움 → `onsubmit` (id 있음 → PUT) | `app.put('/programs/:id')` 69줄 | `UPDATE programs SET ...` |
+| 5. 삭제 | `deleteProgram()` 104줄 | `app.delete('/programs/:id')` 89줄 | `DELETE FROM programs WHERE id=?` |
 
 ## 흐름 한 줄 요약
 - **로그인**: 폼 전송 → 서버가 DB 조회 → `/?login=success&userid=..`로 redirect → index.html이 `URLSearchParams`로 읽고 `localStorage`에 저장 → `checkLogin()`이 폼 숨기고 로그아웃 버튼 표시
@@ -73,6 +73,17 @@ node server.js
 - **DB 라우트 공통 순서**: ① `createConnection` 연결 → ② `execute(SQL, [값])` 실행 → ③ `end()` 종료 → ④ `res.json()` 응답, 오류는 `catch`에서 500 응답
 
 ## 참고
-- `public/images`의 사진 5장은 글자만 적힌 예시 이미지입니다. 같은 파일명으로 실제 사진을 넣으면 바로 바뀝니다.
+- `public/images`의 사진 5장은 Wikimedia Commons의 자유 라이선스 사진입니다. 출처는 아래 '이미지 출처'에 있습니다.
 - 비밀번호는 강의 예제처럼 평문으로 저장합니다. 실제 서비스라면 암호화해야 합니다.
 - 프로그램명·강사 이름에 작은따옴표(')를 넣으면 그 행의 [수정] 버튼이 동작하지 않습니다 (강의 예제와 같은 방식의 한계).
+
+## 이미지 출처
+모두 [Wikimedia Commons](https://commons.wikimedia.org)에서 가져와 크기만 줄였습니다.
+
+| 파일 | 원본 | 작성자 | 라이선스 |
+|---|---|---|---|
+| main.jpg | [Interior of new modern gym with equipment](https://commons.wikimedia.org/wiki/File:Interior_of_new_modern_gym_with_equipment.jpg) | Shixart1985 | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
+| weight.jpg | [Marines' voices echo, prompt new gym hours](https://commons.wikimedia.org/wiki/File:Marines%27_voices_echo,_prompt_new_gym_hours_150927-M-AI083-067.jpg) | Lance Cpl. Jason Jimenez (미 해병대) | 퍼블릭 도메인 |
+| cardio.jpg | [Devil Dog gym begins new year with new gear](https://commons.wikimedia.org/wiki/File:Devil_Dog_gym_begins_new_year_with_new_gear_120105-M-FL266-150.jpg) | Lance Cpl. Glen Santy (미 해병대) | 퍼블릭 도메인 |
+| shower.jpg | [Shower room](https://commons.wikimedia.org/wiki/File:Shower_room_(5169158241).jpg) | Matt @ PEK from Taipei, Taiwan | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) |
+| trainer.jpg | [Personal training plank exercise instruction](https://commons.wikimedia.org/wiki/File:Personal_training_plank_exercise_instruction.jpg) | PTPioneer | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) |
