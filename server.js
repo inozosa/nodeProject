@@ -35,11 +35,6 @@ app.post('/login', async (req, res) => {
   }
 });
 
-// 로그아웃: /logout 주소로 오면 홈으로 이동
-app.get('/logout', (req, res) => {
-  res.redirect('/');
-});
-
 // ───────── 2. 목록 ─────────
 app.get('/programs', async (req, res) => {
   try {

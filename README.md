@@ -47,7 +47,7 @@ node server.js
 
 | 조건 | 어떻게 | 위치 |
 |---|---|---|
-| express 모듈로 서버 작동 | `express()`로 서버 생성, `app.listen(3000)` | server.js 1~4줄, 107줄 |
+| express 모듈로 서버 작동 | `express()`로 서버 생성, `app.listen(3000)` | server.js 1~4줄, 102줄 |
 | HTML5 시맨틱 태그 3개 이상 | header, nav, article, section, aside, footer | 모든 HTML (index.html이 6개 전부 사용) |
 | `<a>` 태그로 파일 열기 3개 이상 | 사진을 누르면 이미지 파일이 새 탭에서 열림 (총 4개) | facility.html 29·31·33줄, intro.html 32줄 |
 | 외부 사이트 연결 2개 이상 | 국민체력100, 국가건강정보포털 (`target="_blank"`) | tips.html 34~35줄 |
@@ -62,10 +62,10 @@ node server.js
 | 기능 | 화면(클라이언트) | 서버 | SQL |
 |---|---|---|---|
 | 1. 로그인 | index.html `<aside>` 로그인 폼 (34줄~), 아래 `<script>` | `app.post('/login')` 19줄 | `SELECT ... WHERE userid=? AND password=?` |
-| 2. 목록 | manage.html `loadPrograms()` 66줄 | `app.get('/programs')` 44줄 | `SELECT * FROM programs` |
-| 3. 추가 | manage.html `onsubmit` 117줄 (id 없음 → POST) | `app.post('/programs')` 56줄 | `INSERT INTO programs ...` |
-| 4. 수정 | `editProgram()` 86줄로 폼 채움 → `onsubmit` (id 있음 → PUT) | `app.put('/programs/:id')` 75줄 | `UPDATE programs SET ...` |
-| 5. 삭제 | `deleteProgram()` 110줄 | `app.delete('/programs/:id')` 95줄 | `DELETE FROM programs WHERE id=?` |
+| 2. 목록 | manage.html `loadPrograms()` 60줄 | `app.get('/programs')` 39줄 | `SELECT * FROM programs` |
+| 3. 추가 | manage.html `onsubmit` 111줄 (id 없음 → POST) | `app.post('/programs')` 51줄 | `INSERT INTO programs ...` |
+| 4. 수정 | `editProgram()` 80줄로 폼 채움 → `onsubmit` (id 있음 → PUT) | `app.put('/programs/:id')` 70줄 | `UPDATE programs SET ...` |
+| 5. 삭제 | `deleteProgram()` 104줄 | `app.delete('/programs/:id')` 90줄 | `DELETE FROM programs WHERE id=?` |
 
 ## 흐름 한 줄 요약
 - **로그인**: 폼 전송 → 서버가 DB 조회 → `/?login=success&userid=..`로 redirect → index.html이 `URLSearchParams`로 읽고 `localStorage`에 저장 → `checkLogin()`이 폼 숨기고 로그아웃 버튼 표시
@@ -74,6 +74,5 @@ node server.js
 
 ## 참고
 - `public/images`의 사진 5장은 글자만 적힌 예시 이미지입니다. 같은 파일명으로 실제 사진을 넣으면 바로 바뀝니다.
-- manage.html 맨 위의 로그인 확인 코드(기획서 8.4, 선택 사항)는 로그인하지 않으면 관리 페이지에 못 들어가게 합니다. 빼고 싶으면 그 4줄을 지우면 됩니다.
 - 비밀번호는 강의 예제처럼 평문으로 저장합니다. 실제 서비스라면 암호화해야 합니다.
 - 프로그램명·강사 이름에 작은따옴표(')를 넣으면 그 행의 [수정] 버튼이 동작하지 않습니다 (강의 예제와 같은 방식의 한계).

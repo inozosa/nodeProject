@@ -54,12 +54,6 @@
   </footer>
 
   <script>
-    // (선택, 기획서 8.4) 로그인하지 않았으면 홈으로 보냄
-    if (localStorage.getItem('loginState') !== 'success') {
-      alert('로그인 후 이용하세요.');
-      location.href = '/';
-    }
-
     const $id = id => document.getElementById(id);   // 단축 함수
 
     // [DB 기능 2] 목록 : GET /programs → 표 채우기
